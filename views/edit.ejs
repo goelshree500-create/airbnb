@@ -1,0 +1,65 @@
+<% layout("/layouts/boilerplate") %>
+<div class="row mt-3">
+    <div class="col-8  offset-2">
+
+    
+    <h3>Edit your Listing</h3>
+    <form action="/listings/<%=listings.id%>?_method=PUT" method="post" novalidate class="needs-validation" enctype="multipart/form-data">
+        <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input name="listing[title]" value="<%=listings.title%>" type="text" class="form-control" required><br><div class="invalid-feedback">Title should be Valid</div>
+        </div>
+        <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea name="listing[description]" type="text" class="form-control" required><%=listings.description%></textarea><br>
+        <div class="invalid-feedback">Please enter a short description</div>
+        </div>
+        <label for="price" class="form-label">price</label>
+        <input name="listing[price]" value="<%=listings.price%>" type="number" class="form-control" required><br>
+        <div class="mb-3">
+            <label for="category" class="form-label">Category</label>
+            <select name="listing[category]" id="category" class="form-select" required>
+                
+                <option value="Trending" <%= listings.category==="Trending" ? "selected" : "" %>>Trending</option>
+                <option value="Rooms" <%= listings.category==="Rooms" ? "selected" : "" %>>Rooms</option>
+                <option value="Iconic Cities" <%= listings.category==="Iconic Cities" ? "selected" : "" %>>Iconic Cities</option>
+                <option value="Mountains" <%= listings.category==="Mountains" ? "selected" : "" %>>Mountains</option>
+                <option value="Beach" <%= listings.category==="Beach" ? "selected" : "" %>>Beach</option>
+                <option value="Amazing Pools" <%= listings.category==="Amazing Pools" ? "selected" : "" %>>Amazing Pools</option>
+                <option value="Castles" <%= listings.category==="Castles" ? "selected" : "" %>>Castles</option>
+                <option value="Camping" <%= listings.category==="Camping" ? "selected" : "" %>>Camping</option>
+                <option value="Farms" <%= listings.category==="Farms" ? "selected" : "" %>>Farms</option>
+                <option value="Museums" <%= listings.category==="Museums" ? "selected" : "" %>>Museums</option>
+                <option value="Arctic" <%= listings.category==="Arctic" ? "selected" : "" %>>Arctic</option>
+            </select>
+        </div>
+
+        
+
+        <div class="mb-3">
+        Original Listing Image
+        <img src="<%= originalImageUrl %>">
+        <br>
+        
+        </div>
+        <div class="mb-3">
+        <label for="image" class="form-label" >Upload new image</label>
+        <input name="listing[image]" type="file" class="form-control" ><br>
+        
+        </div>
+        <div class="row">
+        <div class="mb-3 col-md-6">
+        <label for="location" class="form-label" >Location</label>
+        <input name="listing[location]" value="<%=listings.location%>"  type="text" class="form-control" required ><br><div class="invalid-feedback">Location should be Valid</div>
+        </div>
+        <div class="mb-3 col-md-6">
+        <label for="country" class="form-label">Country</label>
+        <input name="listing[country]" value="<%=listings.country%>" type="text" class="form-control" required>
+        <div class="invalid-feedback">Country name should be Valid</div>
+        </div>
+        </div>
+        <button class=" btn btn-dark add-btn mt-3" >Edit</button>
+    </form>
+</div>
+</div>
+
